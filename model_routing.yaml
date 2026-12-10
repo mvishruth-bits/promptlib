@@ -1,0 +1,17 @@
+# Which model answers which question.
+# The router always runs on the local model. It labels the question with an intent,
+# and these rules then choose the model for the other three prompts.
+
+router_model: deepseek-r1-8b    # fast, private, free: runs on the laptop
+local_model: deepseek-r1-8b     # for simple questions
+strong_model: gpt-oss-20b       # for harder questions: runs online on Groq
+
+# These intents go to the strong model
+strong_intents:
+  - business_rule       # business rules, such as campaign success and touch governance
+  - find_columns        # discovering which data to use
+  - model_feasibility   # discovering which data to use for a model
+
+# Questions that use these tables also go to the strong model
+strong_tables:
+  - account_propensity  # recommendation tiers (Gold, Silver, Bronze, Red)

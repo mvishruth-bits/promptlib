@@ -1,0 +1,258 @@
+# Metadata catalogue: the facts the chatbot is allowed to use. All values are made up.
+# Structure: domain -> table -> column. In YAML, indentation shows what belongs to what.
+
+domains:
+  - name: leads_and_funnel
+    tables:
+      - name: leads
+        data_quality: Contains both existing customers and prospects, and the data is often not cleaned. Joining to install_base drops all prospects, because they own no products yet.
+        source: Adobe (website and marketing activity data)
+        owner: Campaign Operations team  # example
+        last_updated: 2026-11-28      # example
+        columns:
+          - name: lead_id
+            meaning: Unique ID of the lead
+            personal_data: false
+            filled_from: AQL          # the first funnel stage where this column has a value
+
+          - name: lead_status
+            meaning: Stage of the lead in the funnel. The usual order is AQL, then MQL, then SQL, but some leads become an SQL directly.
+            personal_data: false
+            filled_from: AQL
+            labels:
+              AQL: Automated qualified lead - qualified by a predictive model. An existing customer already has a contact_email and an account_id. A prospect has only a lead_id.
+              MQL: Marketing qualified lead. Has a contact_email and an account_id.
+              SQL: Sales qualified lead. Keeps its contact_email and account_id.
+
+          - name: contact_email
+            meaning: Business email address of the lead. Email campaigns and other campaigns are sent here.
+            personal_data: true
+            filled_from:                 # depends on the type of customer
+              Existing: AQL
+              Prospect: MQL
+
+          - name: account_id
+            meaning: ID of the account the lead belongs to. Existing customers always have one. Prospects get one at MQL, after they are targeted because of their digital activity.
+            personal_data: false
+            filled_from:                 # depends on the type of customer
+              Existing: AQL
+              Prospect: MQL
+
+          - name: customer_type
+            meaning: Whether the lead comes from a company that already owns our products
+            personal_data: false
+            filled_from: AQL
+            labels:
+              Existing: Already owns our products, so the account appears in install_base
+              Prospect: Owns none of our products yet, so it does not appear in install_base
+
+          - name: mql_date               # TO CONFIRM: the two date column names are examples
+            meaning: Date the lead became an MQL. Empty if it never was one.
+            personal_data: false
+
+          - name: sql_date
+            meaning: Date the lead became an SQL. Empty if it is not one yet.
+            personal_data: false
+
+          - name: campaign_id            # TO CONFIRM: assumed, so that MQLs can be traced to a campaign
+            meaning: ID of the campaign that produced the lead. Matches campaigns.campaign_id.
+            personal_data: false
+            filled_from: MQL
+
+  - name: accounts_and_install_base
+    tables:
+      - name: accounts
+        one_row_per: account
+        owner: Sales Operations team  # example
+        last_updated: 2026-11-20      # example
+        columns:                      # TO CONFIRM: the firmographic columns are examples
+          - name: account_id
+            meaning: Our company's account identifier, used across systems such as transactions, pipeline, orders, revenue, services and install base. Existing customers always have one, with all firmographics filled in. Prospects have neither at AQL.
+            personal_data: false
+
+          - name: industry
+            meaning: Industry the company works in (firmographic)
+            personal_data: false
+
+          - name: company_size
+            meaning: Number of employees (firmographic)
+            personal_data: false
+
+          - name: country
+            meaning: Country of the company's head office (firmographic)
+            personal_data: false
+
+      - name: account_propensity
+        one_row_per: account and product family
+        used_for: Sales and marketing choose accounts for a campaign. Gold and Silver get campaigns first, for the best return on investment (ROI). Bronze can be considered if there is budget left, but has historically converted much less. Red is not recommended. Prospects without an account_id have no tier yet, so they are chosen by digital activity instead.
+        owner: Data Science team      # example
+        last_updated: 2026-11-15      # example
+        columns:
+          - name: account_id
+            meaning: ID of the customer account. Joins to leads.account_id. An account has several rows, one per product family.
+            personal_data: false
+
+          - name: propensity_tier
+            meaning: How strongly the recommendation model suggests this product family for this account, based on the expected conversion rate
+            personal_data: false
+            labels:
+              Gold: Top recommendation. Expected conversion of 80% or more.
+              Silver: Second tier. Expected conversion from 70% to below 80%.
+              Bronze: Third tier. Expected conversion from 40% to below 70%.
+              Red: Not recommended. Expected conversion below 40%.
+
+          - name: product_family
+            meaning: The product line the tier is for. Same labels as install_base.product_family.
+            personal_data: false
+
+          - name: product_category
+            meaning: The broad group the product family belongs to. Same labels as install_base.product_category.
+            personal_data: false
+
+          - name: category_tier
+            meaning: The account's tier for the whole product category, rolled up from its product family tiers. It is the best tier of any product in the category. Same labels as propensity_tier.
+            personal_data: false
+            # TO CONFIRM: "best tier wins" is an assumption
+
+          # The four columns below are typical of top accounts.
+          - name: loyal_account
+            meaning: Whether the account is a loyal customer. Typical of top accounts.
+            personal_data: false
+
+          - name: digital_activity
+            meaning: How active the account is on our digital channels. Good activity is typical of top accounts.
+            personal_data: false
+
+          - name: campaign_participation
+            meaning: Whether the account has gone through our marketing campaigns. Typical of top accounts.
+            personal_data: false
+
+          - name: event_attendance
+            meaning: Whether the account has attended company events. Typical of top accounts.
+            personal_data: false
+
+      - name: install_base
+        owner: Sales Operations team  # example
+        last_updated: 2026-11-20      # example
+        columns:
+          - name: account_id
+            meaning: ID of the customer account that owns the product. To join to account_propensity, use account_id and product_family together.
+            personal_data: false
+
+          - name: product_category
+            meaning: The broad group the product belongs to
+            personal_data: false
+            labels:
+              Servers: General, composable, fault-tolerant and edge servers
+              AI: AI systems and supercomputers
+              Storage: Storage arrays, backup and data protection
+              Networking: Wi-Fi, switches, routers and network security
+              Cloud software: Hybrid cloud and IT management
+
+          # Each label starts with its product_category.
+          - name: product_family
+            meaning: The product line the account owns
+            personal_data: false
+            labels:
+              ProLiant: Servers. Standard rack and tower servers for general business use.
+              Synergy: Servers. Composable system that pools compute, storage and networking.
+              NonStop: Servers. Fault-tolerant, for banking and telecom transactions.
+              Edgeline: Servers. Rugged, for industrial and remote sites.
+              Cray: AI. Supercomputers for research and large AI training.
+              Private Cloud AI: AI. Ready-to-deploy private cloud for generative AI.
+              AI Factory: AI. Full AI data centre design.
+              Alletra: Storage. Cloud-native block, file and object storage.
+              MSA: Storage. Entry-level arrays for small and midsize businesses.
+              Nimble: Storage. Arrays for midsize businesses, now being replaced by Alletra.
+              XP: Storage. High-end arrays for mission-critical workloads.
+              StoreOnce: Storage. Disk-based backup.
+              StoreEver: Storage. Tape for long-term retention.
+              Zerto: Storage. Disaster recovery software.
+              Aruba: Networking. Enterprise Wi-Fi and campus switches.
+              Instant On: Networking. Simple networking for small businesses.
+              Juniper: Networking. Data centre and campus switches, Wi-Fi and core routers.
+              SASE and SRX: Networking. Secure access, SD-WAN and firewalls.
+              Marvis: Networking. AI assistant for network troubleshooting.
+              GreenLake: Cloud software. Pay-per-use hybrid cloud platform.
+              SimpliVity: Cloud software. Hyperconverged compute, storage and data protection.
+              iLO and Compute Ops Management: Cloud software. Remote server management.
+              OpsRamp: Cloud software. IT operations monitoring.
+              Morpheus: Cloud software. Multi-cloud provisioning.
+              Data Fabric: Cloud software. Unifies data across edge, on-premises and cloud.
+
+  - name: campaigns_and_spend
+    tables:
+      - name: campaigns
+        one_row_per: campaign, account and product family
+        email_rule: Every email campaign must go through touch governance first. Contact the Touch Governance team to check, and create a case.
+        success_measure: A campaign succeeds when it produces MQLs. Count each lead_id once. Some leads become an SQL directly, so check the lead dates and count an SQL only if it was an MQL first.
+        owner: Campaign Operations team  # example
+        last_updated: 2026-11-25         # example
+        columns:
+          - name: campaign_id
+            meaning: ID of the campaign
+            personal_data: false
+
+          - name: account_id
+            meaning: ID of the account the campaign reached. Always filled for existing customers. For prospects, empty at early_touch and filled at mid_touch and adv_touch. To join to account_propensity, use account_id and product_family together.
+            personal_data: false
+
+          - name: product_family
+            meaning: The product line being promoted. Same labels as install_base.product_family.
+            personal_data: false
+
+          - name: touch_level
+            meaning: How far along the funnel the campaign contact is
+            personal_data: false
+            labels:                      # TO CONFIRM: how these match AQL, MQL and SQL
+              early_touch: Early stage. Campaigns that educate customers about products, offers, policies and success stories. Prospects have no account_id yet.
+              mid_touch: Middle of the funnel. Everyone has an account_id.
+              adv_touch: Late stage. Everyone has an account_id. Customers who arrive directly from organic search or organic social posts can start here, without early_touch. For a new prospect who does this, the Master Data Management team creates the account_id before the campaign.
+
+          - name: campaign_category
+            meaning: The type of campaign activity
+            personal_data: false
+            labels:                      # TO CONFIRM: meanings are drafts
+              Web: Activity on our own website
+              Organic: Unpaid traffic, from search results or social posts
+              Social: Activity on social media
+              Digital campaign: Paid online advertising
+              Event: In-person or online events
+              Email: Marketing emails
+
+  - name: web_and_intent
+    tables:
+      - name: web_activity
+        one_row_per: activity
+        owner: Digital Marketing team    # example
+        last_updated: 2026-12-01         # example
+        columns:
+          - name: lead_id
+            meaning: ID of the lead who was active. Joins to leads.lead_id. Works for prospects too, who may have no account_id yet.
+            personal_data: false
+
+          - name: product_family
+            meaning: The product line they looked at. Same labels as install_base.product_family.
+            personal_data: false
+
+          - name: activity_type
+            meaning: What they did
+            personal_data: false
+            labels:
+              Page visit: Viewed a page
+              Download: Downloaded a document
+              Video view: Watched a video
+              Form fill: Filled in a form
+              Link click: Clicked a link in one of our emails, ads or posts
+
+          - name: activity_date
+            meaning: Date of the activity
+            personal_data: false
+
+          - name: intent_level
+            meaning: How interested the lead seems, based on their activity in the last 30 days
+            personal_data: false
+            labels:                      # made-up cut-offs
+              High: 3 or more activities
+              Medium: 1 or 2 activities
+              Low: No activities
