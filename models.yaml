@@ -1,0 +1,31 @@
+# The models we tested, and where they ran. The brief asks us to record this,
+# because the provider, quantisation and hardware all change the results.
+
+qwen3-4b:
+  family: Qwen
+  provider: Ollama (local)
+  ollama_name: qwen3:4b
+  parameters: 4.0B
+  quantisation: Q4_K_M
+  hardware: Apple M4 Pro laptop, 24 GB memory
+  price_per_million_tokens: {input: 0, output: 0}   # runs locally, so no bill
+
+deepseek-r1-8b:
+  family: DeepSeek
+  provider: Ollama (local)
+  ollama_name: deepseek-r1:8b
+  parameters: 8.2B
+  quantisation: Q4_K_M
+  hardware: Apple M4 Pro laptop, 24 GB memory
+  price_per_million_tokens: {input: 0, output: 0}
+
+gpt-oss-20b:
+  family: OpenAI gpt-oss
+  provider: Groq (hosted)
+  groq_name: openai/gpt-oss-20b
+  parameters: 21B (3.6B active, mixture of experts)
+  quantisation: chosen by Groq, not published per request
+  hardware: Groq LPU, in Groq's cloud
+  price_per_million_tokens: {input: 0.075, output: 0.30}   # US dollars, Groq price list, Dec 2026
+
+# Settings used for every model: temperature 0 and seed 42 (in each prompt's default_params and in llm.py)
