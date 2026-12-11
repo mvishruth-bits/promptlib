@@ -27,6 +27,6 @@ gpt-oss-20b:
   parameters: 21B (3.6B active, mixture of experts)
   quantisation: chosen by Groq, not published per request
   hardware: Groq LPU, in Groq's cloud
-  price_per_million_tokens: {input: 0.075, output: 0.30}   # US dollars per million tokens, Groq price, Dec 2026
+  price_per_million_tokens: {input: 0.17, output: 0.36}   # US dollars, from console.groq.com/docs/models, Dec 2026
 
 # Settings used for every model: temperature 0 and seed 42 (in each prompt's default_params and in llm.py)
