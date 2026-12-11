@@ -33,14 +33,18 @@
 <h2>1. Anchor</h2>
 
 <h3>Organisation and domain</h3>
-<p>I work in global marketing at a large enterprise technology company (not named here). Marketing data is spread over
+<p>I work in global marketing at HPE (Hewlett Packard Enterprise), an enterprise hardware company. Marketing data is spread over
 lead, account, propensity, install-base, campaign and web-activity tables owned by different teams. Data engineers and business
-analysts use these tables to build analytics models for campaign planning and execution.</p>
+analysts use these tables to build analytics models for campaign planning and execution. The metadata explorer
+is meant to sit on the common landing page that the whole marketing organisation already uses, so anyone can ask a question
+without knowing which team owns which table.</p>
 
 <h3>Business process and pain point</h3>
 <p>Before building a model, an analyst has to find out which columns exist, what the columns and their labels mean, who owns the
-data and how fresh it is. <span class="todo">[YOUR TEXT: how this is done today (for example asking colleagues in chat, reading old
-documents or emailing the owning team), and how long it takes or how often it goes wrong.]</span></p>
+data and how fresh it is. Today this knowledge is siloed. People ask colleagues in chat, read old documents
+or email the owning team, and business personas often don't understand the technicalities of data engineering. We need a
+solution that serves all audiences, from data engineers and data scientists to business engagement staff and management, and
+answers any data-oriented question in plain language.</p>
 <p>Guessing is costly because the business rules are not visible in the data itself:</p>
 <ul>
   <li>A campaign succeeds when it produces MQLs (marketing qualified leads). Some leads become SQLs (sales qualified leads)
@@ -105,7 +109,8 @@ intents to gpt-oss-20b and simple ones to a local model.</figcaption>
 <p>No real company data is used. The catalogue (<code>catalogue/catalogue.yaml</code>: 4 domains, 6 tables, 34 columns) is synthetic. It
 keeps the real structure and business rules of our marketing data, but every team name, date, percentage and cut-off is made up or
 rounded. It holds only descriptions of columns, never rows, so it contains no customer names, email addresses, account IDs or
-revenue. The company is not named. Product family names are public product lines, used only as labels. The golden-set questions
+revenue. The company is named, but no internal figures or customer details are given. Product family names are HPE's public
+product lines, used only as labels. The golden-set questions
 were written by hand and contain no customer details. Prompts sent to the hosted model contain only this synthetic catalogue and the
 test questions; API keys are kept in a git-ignored <code>.env</code> file.</p>
 
