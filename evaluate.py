@@ -107,7 +107,9 @@ def score(case, reply, expected):
             "got_tables": " ".join(reply.tables)}
     if args.prompt == "metadata_answerer":
         got = {f"{c.table}.{c.column}" for c in reply.columns}
-        if case["expected_router"]["intent"] in ("owner_lookup", "freshness_check"):
+        if not expected["columns"]:
+            columns_ok = not got   # nothing should be listed when the catalogue has no answer
+        elif case["expected_router"]["intent"] in ("owner_lookup", "freshness_check"):
             # owner and date belong to the whole table, so any column from that table is fine
             columns_ok = any(name.split(".")[0] in {g.split(".")[0] for g in got} for name in expected["columns"])
         else:

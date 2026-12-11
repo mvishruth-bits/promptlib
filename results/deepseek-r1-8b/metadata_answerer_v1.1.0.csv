@@ -25,7 +25,7 @@ GS-02,,normal,medium,what is a early_stage ?,True,True,,True,True,True,campaigns
   ""warnings"": []
 }
 ```"
-GS-03,,missing,medium,who owns the opportunity_table?,True,True,,False,True,False,,True,13.5,4446,493,"
+GS-03,,missing,medium,who owns the opportunity_table?,True,True,,True,True,True,,True,13.5,4446,493,"
 ```json
 {
   ""found"": false,
