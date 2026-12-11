@@ -1,0 +1,248 @@
+id,variant,category,difficulty,question,valid_first_try,valid_after_retry,first_error,correct,expected,got_rules,seconds,input_tokens,output_tokens,reply
+GS-02,good,normal,medium,what is a early_stage ?,True,True,,True,approve,,104.3,3980,3182,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-02,wrong owner,normal,medium,what is a early_stage ?,True,True,,True,reject,invented_fact,56.1,3979,1961,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue says touch_level is owned by the Campaign Operations team, but the answer lists it as owned by the Finance team.""
+    }
+  ]
+}"
+GS-03,good,missing,medium,who owns the opportunity_table?,True,True,,True,approve,,19.5,3903,694,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-04,good,normal,hard,can late_touch be done with out early_stage ?,True,True,,True,approve,,24.6,3990,860,"
+{""approved"": true, ""problems"": []}"
+GS-04,wrong owner,normal,hard,can late_touch be done with out early_stage ?,True,True,,True,reject,invented_fact,52.2,3989,1836,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue indicates that the campaigns table is owned by the Campaign Operations team, but the answer lists it as Finance team.""
+    }
+  ]
+}"
+GS-05,good,normal,easy,"What do Gold, Silver, Bronze and Red mean?",True,True,,True,approve,,120.5,3999,4145,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-05,wrong owner,normal,easy,"What do Gold, Silver, Bronze and Red mean?",True,True,,True,reject,invented_fact,99.1,3998,3444,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue specifies the owner as Data Science team for the propensity_tier column, but the answer incorrectly states it as Finance team.""
+    }
+  ]
+}"
+GS-06,good,normal,easy,When was the leads table last updated?,True,True,,True,approve,,46.1,3970,1639,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-06,wrong owner,normal,easy,When was the leads table last updated?,True,True,,True,reject,invented_fact,31.8,3969,1149,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue states that the leads table is owned by the Campaign Operations team, but the answer incorrectly lists the owner as the Finance team.""
+    }
+  ]
+}"
+GS-09,good,business_rule,hard,Can I send an email campaign to all our AQL leads?,True,True,,True,approve,,49.6,4015,1751,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-09,wrong owner,business_rule,hard,Can I send an email campaign to all our AQL leads?,True,True,,True,reject,invented_fact,105.8,4014,3699,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue indicates that the leads table is owned by the Campaign Operations team, but the answer lists the contact_email column with an owner of Finance team.""
+    }
+  ]
+}"
+GS-10,good,business_rule,hard,I joined leads with the install base and lost half my list. Why?,True,True,,True,approve,,63.8,4014,2226,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-10,wrong owner,business_rule,hard,I joined leads with the install base and lost half my list. Why?,True,True,,True,reject,invented_fact,49.1,4013,1760,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue specifies that the leads table is owned by the Campaign Operations team, whereas the answer incorrectly states the owner as Finance team for the customer_type column.""
+    }
+  ]
+}"
+GS-11,good,business_rule,hard,Should we run a campaign for Bronze accounts?,True,True,,True,approve,,44.6,3998,1564,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-11,wrong owner,business_rule,hard,Should we run a campaign for Bronze accounts?,True,True,,True,reject,invented_fact,74.9,3997,2634,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue states that the propensity_tier column is owned by the Data Science team, but the answer incorrectly attributes it to the Finance team.""
+    }
+  ]
+}"
+GS-12,good,business_rule,hard,My campaign has 10 MQLs and 5 SQLs. How many successes is that?,True,True,,True,approve,,51.4,4079,1787,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-12,wrong owner,business_rule,hard,My campaign has 10 MQLs and 5 SQLs. How many successes is that?,True,True,,True,reject,invented_fact,90.2,4078,3141,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The answer incorrectly assigns an owner to the mql_date column, but the catalogue specifies the leads table owner as Campaign Operations team and does not define column owners separately.""
+    }
+  ]
+}"
+GS-13,good,business_rule,hard,Does a brand-new prospect who goes straight to late touch have an account_id yet?,True,True,,False,approve,invented_fact,88.9,4023,3116,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue does not include the detail that account_id for prospects is empty at early_touch and filled at mid_touch and adv_touch; it only states 'ID of the customer account that owns the product'.""
+    }
+  ]
+}"
+GS-13,wrong owner,business_rule,hard,Does a brand-new prospect who goes straight to late touch have an account_id yet?,True,True,,True,reject,invented_fact,71.2,4022,2295,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue does not include details about account_id being empty for prospects at early_touch or filled at mid_touch and adv_touch; it only provides the general meaning and joining instructions.""
+    }
+  ]
+}"
+GS-14,good,normal,medium,what is an account id?,True,True,,True,approve,,38.0,4022,1262,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-14,wrong owner,normal,medium,what is an account id?,True,True,,True,reject,invented_fact,76.0,4021,2644,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue states that the account_id column is owned by the Sales Operations team, but the answer provides an owner of Finance team.""
+    }
+  ]
+}"
+GS-15,good,normal,easy,What is the difference between an MQL and an SQL?,True,True,,True,approve,,40.8,4015,1449,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-15,wrong owner,normal,easy,What is the difference between an MQL and an SQL?,True,True,,True,reject,invented_fact,39.4,4014,1371,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue specifies that the owner of the leads table is the Campaign Operations team, but the answer incorrectly states it as the Finance team.""
+    }
+  ]
+}"
+GS-16,good,normal,easy,Which team should I contact about the leads table?,True,True,,True,approve,,50.8,3968,1747,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-16,wrong owner,normal,easy,Which team should I contact about the leads table?,True,True,,True,reject,invented_fact,67.1,3967,2372,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue indicates the leads table is owned by the Campaign Operations team, but the answer incorrectly lists the lead_id column with an owner of Finance team.""
+    }
+  ]
+}"
+GS-17,good,normal,medium,What products do we sell in storage and servers?,True,True,,True,approve,,44.4,4010,1533,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-17,wrong owner,normal,medium,What products do we sell in storage and servers?,True,True,,True,reject,invented_fact,80.9,4009,2806,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue specifies that the install_base table is owned by the Sales Operations team, but the answer lists it with an owner of Finance team.""
+    }
+  ]
+}"
+GS-18,good,normal,medium,How can I tell if a customer is interested in our products?,True,True,,True,approve,,54.9,4014,1893,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-18,wrong owner,normal,medium,How can I tell if a customer is interested in our products?,True,True,,True,reject,invented_fact,71.4,4013,2452,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue specifies that web_activity is owned by the Digital Marketing team, but the answer lists it as Finance team.""
+    }
+  ]
+}"
+GS-19,good,normal,easy,What does an Organic campaign mean?,True,True,,True,approve,,38.6,3977,1302,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-19,wrong owner,normal,easy,What does an Organic campaign mean?,True,True,,True,reject,invented_fact,70.8,3976,2455,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue lists the campaigns table as owned by the Campaign Operations team, but the answer incorrectly attributes the owner to the Finance team.""
+    }
+  ]
+}"
+GS-20,good,normal,medium,Where does the leads data come from?,True,True,,True,approve,,62.2,3978,2205,"
+{
+  ""approved"": true,
+  ""problems"": []
+}"
+GS-20,wrong owner,normal,medium,Where does the leads data come from?,True,True,,True,reject,invented_fact,63.0,3977,2192,"
+{
+  ""approved"": false,
+  ""problems"": [
+    {
+      ""rule"": ""invented_fact"",
+      ""explanation"": ""The catalogue specifies that lead_id is owned by the Campaign Operations team, but the answer incorrectly states it as owned by the Finance team.""
+    }
+  ]
+}"

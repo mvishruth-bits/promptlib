@@ -13,14 +13,14 @@ All catalogue data is made up. See [DATA_STATEMENT.md](DATA_STATEMENT.md).
 
 ## Setup
 
-You need Python 3.11+, [Ollama](https://ollama.com) and a free [Groq](https://console.groq.com) API key.
+You need Python 3.11+, [Ollama](https://ollama.com) and an [OpenRouter](https://openrouter.ai) API key (gpt-oss-20b runs on Groq through OpenRouter).
 
 ```
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ollama pull qwen3:4b
 ollama pull deepseek-r1:8b
-echo "GROQ_API_KEY=your-key-here" > .env
+echo "OPENROUTER_API_KEY=your-key-here" > .env
 ```
 
 ## Reproduce the evaluation (one command)
@@ -62,7 +62,7 @@ sh run_all.sh
 | `evaluate.py` | Runs the golden set on one prompt and one model |
 | `models.yaml` | Each model's provider, quantisation, hardware and price |
 | `model_routing.yaml` | Which model answers which kind of question |
-| `llm.py` | Sends prompts to Ollama (local) or Groq (hosted) |
+| `llm.py` | Sends prompts to Ollama (local) or to Groq, directly or through OpenRouter (hosted) |
 | `pipeline.py`, `app.py` | The chatbot, and its Streamlit chat page |
 
 ---

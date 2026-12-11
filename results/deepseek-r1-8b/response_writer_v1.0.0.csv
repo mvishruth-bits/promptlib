@@ -1,0 +1,137 @@
+id,variant,category,difficulty,question,valid_first_try,valid_after_retry,first_error,correct,must_mention,seconds,input_tokens,output_tokens,reply
+GS-02,,normal,medium,what is a early_stage ?,True,True,,False,early_touch,18.1,645,488,"
+```json
+{
+  ""reply"": ""Early_stage refers to campaigns in the initial phase that educate customers about products, offers, policies, and success stories. The Campaign Operations team owns this definition, and it was last updated on 28 November 2026. Note that early_stage is not a direct column in the catalogue but is related to the 'touch_level' column in the campaigns table."",
+  ""next_steps"": [
+    ""Check the campaigns table for the 'touch_level' column."",
+    ""Review the Campaign Operations team's documentation for more details on campaign stages.""
+  ]
+}
+```"
+GS-03,,missing,medium,who owns the opportunity_table?,True,True,,True,not,13.6,568,539,"
+```json
+{
+  ""reply"": ""The catalogue does not have an opportunity table. The data ownership and last update date are not found."",
+  ""next_steps"": []
+}
+```"
+GS-04,,normal,hard,can late_touch be done with out early_stage ?,True,True,,True,organic,9.8,655,369,"
+```json
+{
+  ""reply"": ""Yes, sometimes. Customers who come directly from organic search or organic social posts are shown late-stage campaigns. The Campaign Operations team owns this information, and it was last updated on 28 November 2026."",
+  ""next_steps"": [
+    ""Ask the Campaign Operations team for details on the conditions for late-stage campaigns."",
+    ""Review the campaigns table for more information on how touch levels are determined.""
+  ]
+}
+```"
+GS-05,,normal,easy,"What do Gold, Silver, Bronze and Red mean?",True,True,,False,"80%, Red",54.3,664,1978,"
+{
+  ""reply"": ""Gold, Silver, and Bronze represent the tiers for product recommendations in the account_propensity table, with Gold being the top, Silver next, and Bronze lower. Red is not recommended. The Data Science team owns this data, and it was last updated on 15 November 2026."",
+  ""next_steps"": [
+    ""Ask the Data Science team for more details on how the propensity_tier is calculated."",
+    ""Use the propensity_tier data to inform your marketing campaign targeting."",
+    ""Explore the account_propensity table to understand how these tiers apply to different accounts.""
+  ]
+}"
+GS-06,,normal,easy,When was the leads table last updated?,True,True,,True,28 November 2026,216.4,635,7616,"
+{
+  ""reply"": ""The leads table was last updated on 28 November 2026. The Campaign Operations team owns it."",
+  ""next_steps"": []
+}"
+GS-09,,business_rule,hard,Can I send an email campaign to all our AQL leads?,True,True,,True,touch governance,30.0,680,1133,"
+{
+  ""reply"": ""No, you cannot send an email campaign directly to all AQL leads. It must go through touch governance. The Campaign Operations team owns the contact_email data, which was last updated on 28 November 2026. Remember, contact_email is personal data, so always ask for permission before using it."",
+  ""next_steps"": [
+    ""Contact the Touch Governance team to check the process."",
+    ""Create a case for the email campaign."",
+    ""Ask the Campaign Operations team for permission to use contact_email.""
+  ]
+}"
+GS-10,,business_rule,hard,I joined leads with the install base and lost half my list. Why?,True,True,,True,prospect,13.9,679,506,"
+```json
+{
+  ""reply"": ""Joining leads to the install base removes prospects because they are not included in that table. The Campaign Operations team owns this data, and it was last updated on 28 November 2026. It's not personal data."",
+  ""next_steps"": [
+    ""Ask the Campaign Operations team about how to properly handle prospects in the join."",
+    ""Check if the data cleaning process has been updated to prevent this issue.""
+  ]
+}
+```"
+GS-11,,business_rule,hard,Should we run a campaign for Bronze accounts?,True,True,,True,budget,65.2,663,2484,"
+{
+  ""reply"": ""Based on the direct_answer, we should only run a campaign for Bronze accounts if there is budget left after Gold and Silver accounts, as they have historically lower conversion rates. The Data Science team owns the propensity_tier data, and it was last updated on 15 November 2026. There are no warnings associated with this information."",
+  ""next_steps"": [
+    ""Verify budget availability for Gold and Silver accounts."",
+    ""Review the historical conversion data for Bronze accounts."",
+    ""Consult with the Data Science team for more insights on propensity_tier.""
+  ]
+}"
+GS-12,,business_rule,hard,My campaign has 10 MQLs and 5 SQLs. How many successes is that?,True,True,,False,MQL first,24.5,744,899,"
+{
+  ""reply"": ""The number of successes depends on whether the SQLs were MQLs first. The Campaign Operations team owns the mql_date and sql_date columns, which were last updated on 28 November 2026. These columns track the dates leads transition between stages, so you'll need to check each SQL's mql_date to determine if it was already an MQL."",
+  ""next_steps"": [
+    ""Check the sql_date and mql_date columns for the 5 SQLs."",
+    ""Contact the Campaign Operations team if you need clarification on the transition dates.""
+  ]
+}"
+GS-13,,business_rule,hard,Does a brand-new prospect who goes straight to late touch have an account_id yet?,False,True,Invalid JSON: EOF while parsing a value at line 1 column 0,False,Master Data Management,366.0,1404,12919,"
+{
+  ""reply"": ""Yes, a brand-new prospect who goes straight to late touch has an account_id. The Campaign Operations team owns it, and it was last updated on 28 November 2026. It's not personal data."",
+  ""next_steps"": []
+}"
+GS-14,,normal,medium,what is an account id?,True,True,,True,across,41.3,687,1586,"
+{
+  ""reply"": ""An account id is our company's account identifier, used across systems such as transactions, pipeline, orders, revenue, services and install base. The Sales Operations team owns it, and it was last updated on 28 November 2026. It's not personal data."",
+  ""next_steps"": [
+    ""Contact the Sales Operations team for more details on account_id usage.""
+  ]
+}"
+GS-15,,normal,easy,What is the difference between an MQL and an SQL?,True,True,,True,"marketing qualified, sales qualified",59.9,680,2300,"
+{
+  ""reply"": ""MQL is a marketing qualified lead, and SQL is a sales qualified lead. Both are labels within the lead_status column of the leads table. The Campaign Operations team owns this data, and it was last updated on 28 November 2026."",
+  ""next_steps"": [
+    ""Ask the Campaign Operations team for more details on the difference between MQL and SQL."",
+    ""Review the lead_status column documentation in the catalogue.""
+  ]
+}"
+GS-16,,normal,easy,Which team should I contact about the leads table?,True,True,,True,Campaign Operations team,14.1,633,553,"
+{
+  ""reply"": ""The Campaign Operations team owns the leads table. It was last updated on 28 November 2026. There are no warnings associated with this table."",
+  ""next_steps"": []
+}"
+GS-17,,normal,medium,What products do we sell in storage and servers?,True,True,,True,"ProLiant, Alletra",104.3,675,3966,"
+{
+  ""reply"": ""We sell the following products in storage and servers: Servers include ProLiant, Synergy, NonStop, and Edgeline. Storage includes Alletra, MSA, Nimble, XP, StoreOnce, StoreEver, and Zerto. The Campaign Operations team owns this data, and it was last updated on 28 November 2026. It's not personal data, so no permission is needed for use."",
+  ""next_steps"": [
+    ""Contact the Campaign Operations team for more details."",
+    ""Check the install_base table for additional information.""
+  ]
+}"
+GS-18,,normal,medium,How can I tell if a customer is interested in our products?,True,True,,True,web_activity,81.2,679,3017,"
+{
+  ""reply"": ""To determine if a customer is interested in our products, use the web_activity data where a clicked link or other activity serves as a sign of interest, and an intent_level of High indicates strong engagement after 3 or more activities in the last 30 days. The Digital Marketing team owns this metadata, and it was last updated on 1 December 2026."",
+  ""next_steps"": [
+    ""Query the web_activity table to identify leads with high intent_level."",
+    ""Consult the Digital Marketing team for any updates or changes to the intent_level calculation."",
+    ""Filter customer records based on intent_level High to focus on interested prospects.""
+  ]
+}"
+GS-19,,normal,easy,What does an Organic campaign mean?,True,True,,True,unpaid,13.8,642,529,"
+```json
+{
+  ""reply"": ""An Organic campaign refers to unpaid traffic where customers find us naturally through search results or social posts. The Campaign Operations team owns this definition, and it was last updated on 28 November 2026. There are no warnings associated with this information."",
+  ""next_steps"": [
+    ""Contact the Campaign Operations team to clarify the specifics of Organic campaigns."",
+    ""Review the campaigns table to see examples of Organic campaigns.""
+  ]
+}
+```"
+GS-20,,normal,medium,Where does the leads data come from?,True,True,,True,Adobe,14.9,643,574,"
+{
+  ""reply"": ""Leads data comes from Adobe (website and marketing activity data). The Campaign Operations team owns it, and it was last updated on 28 November 2026."",
+  ""next_steps"": [
+    ""Contact the Campaign Operations team to get more details about the leads data sources.""
+  ]
+}"

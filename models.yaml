@@ -21,11 +21,12 @@ deepseek-r1-8b:
 
 gpt-oss-20b:
   family: OpenAI gpt-oss
-  provider: Groq (hosted)
-  groq_name: openai/gpt-oss-20b
+  provider: Groq (hosted), reached through OpenRouter with the provider fixed to Groq
+  model_name: openai/gpt-oss-20b
+  note: Groq's free plan ran out of daily tokens part-way through, so all gpt-oss results were re-run through OpenRouter
   parameters: 21B (3.6B active, mixture of experts)
   quantisation: chosen by Groq, not published per request
   hardware: Groq LPU, in Groq's cloud
-  price_per_million_tokens: {input: 0.075, output: 0.30}   # US dollars, Groq price list, Dec 2026
+  price_per_million_tokens: {input: 0.075, output: 0.30}   # US dollars per million tokens, Groq price, Dec 2026
 
 # Settings used for every model: temperature 0 and seed 42 (in each prompt's default_params and in llm.py)
